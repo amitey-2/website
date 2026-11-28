@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="A personal eight-week stamina and endurance training plan.">
+  <title>Stamina & Fitness | My Digital Space</title>
+  <link rel="stylesheet" href="css/fitness.css?v=1">
+  <script src="js/fitness.js?v=1" defer></script>
+</head>
+<body>
+  <header class="fit-topbar">
+    <a class="fit-logo" href="dashboard.html">AN.</a>
+    <span>MY DIGITAL SPACE <i>/</i> FITNESS</span>
+    <a class="back-link" href="dashboard.html">← DASHBOARD</a>
+  </header>
+
+  <main class="fit-shell">
+    <section class="fit-hero">
+      <div>
+        <p class="eyebrow">THE NEXT EIGHT WEEKS</p>
+        <h1>Build your<br><em>stamina.</em></h1>
+        <p class="hero-copy">A stronger engine. Better endurance. More energy for everything outside the gym.</p>
+        <div class="hero-meta"><span>INTERMEDIATE</span><span>6 TRAINING DAYS</span><span>45–60 MIN / SESSION</span></div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><span>08</span><small>WEEK<br>PROJECT</small><b>↗</b></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Training overview">
+      <article class="stat-card"><span>PROGRAMME</span><strong>08 <small>WEEKS</small></strong><p>One step at a time.</p></article>
+      <article class="stat-card"><span>THIS WEEK</span><strong id="weekCount">0 <small>/ 6</small></strong><p>Sessions completed.</p></article>
+      <article class="stat-card"><span>OVERALL</span><strong id="overallCount">0<small>%</small></strong><p>Programme progress.</p></article>
+    </section>
+
+    <section class="progress-panel">
+      <div class="section-head"><div><p class="eyebrow">YOUR CONSISTENCY</p><h2>Every session adds up.</h2></div><span id="progressLabel">Week 1 of 8</span></div>
+      <div class="progress-track"><span id="overallBar"></span></div>
+      <div class="progress-foot"><span>START</span><span>KEEP SHOWING UP</span><span>FINISH</span></div>
+    </section>
+
+    <section class="plan-section">
+      <div class="section-head plan-heading"><div><p class="eyebrow">THE TRAINING PLAN</p><h2>Your week, mapped out.</h2><p>Choose a week to see the focus and tick off each session when it's done.</p></div>
+        <label class="week-picker">SELECT WEEK <select id="weekSelect" aria-label="Select training week"></select></label>
+      </div>
+      <div class="week-focus" id="weekFocus"></div>
+      <div class="day-list" id="dayList"></div>
+    </section>
+
+    <section class="metrics-section">
+      <div class="section-head"><div><p class="eyebrow">YOUR PERSONAL RECORD</p><h2>Measure the progress.</h2><p>Update these whenever you test yourself. Your entries stay on this device.</p></div></div>
+      <form id="metricsForm" class="metrics-grid">
+        <label>Longest continuous jog <span>MINUTES</span><input id="jogMinutes" type="number" min="0" max="300" step="1" placeholder="e.g. 20"></label>
+        <label>Resting heart rate <span>BPM</span><input id="restingHr" type="number" min="30" max="220" step="1" placeholder="e.g. 65"></label>
+        <label>Daily energy <span>OUT OF 10</span><input id="energy" type="number" min="1" max="10" step="1" placeholder="e.g. 7"></label>
+        <button type="submit">SAVE MY PROGRESS ↗</button>
+      </form>
+      <p class="save-status" id="metricsStatus" role="status"></p>
+    </section>
+
+    <section class="guidelines">
+      <p class="eyebrow">A FEW THINGS TO REMEMBER</p>
+      <div class="guideline-grid">
+        <p><b>01 / Warm up</b>Take 5–10 minutes before every workout.</p>
+        <p><b>02 / Keep most cardio easy</b>Use a pace where you can still speak in sentences.</p>
+        <p><b>03 / Recover properly</b>Sleep 7–9 hours, hydrate and take the rest day seriously.</p>
+        <p><b>04 / Progress gradually</b>Don't increase duration, resistance and intensity all at once.</p>
+      </div>
+      <p class="safety-note">Stop if you experience chest pain, faintness or unusual breathlessness. If you have an injury or medical condition, seek appropriate medical advice before training.</p>
+    </section>
+
+    <footer class="fit-footer"><span>STILL BECOMING. STILL BUILDING.</span><a href="dashboard.html">← BACK TO YOUR SPACE</a></footer>
+  </main>
+</body>
+</html>
