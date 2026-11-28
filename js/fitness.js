@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const KEY = "an-stamina-tracker-v2";
+  const KEY = "an-stamina-tracker-v1";
   const days = [
     {name:"Monday",title:"Chest + triceps",tag:"LIFT + EASY CARDIO",summary:"Target 50–60 min. Warm up 5 min; lift about 35–40 min; finish with easy bike if time and recovery allow.",items:["Machine or barbell bench press — 3 × 6–10","Incline dumbbell press — 3 × 8–12","Cable chest fly — 2 × 12–15","Rope triceps pushdown — 3 × 10–15","Overhead cable triceps extension — 2 × 10–15","Easy stationary bike — 10 min (optional; conversational pace)"]},
     {name:"Tuesday",title:"Back + biceps",tag:"LIFTING",summary:"Target 45–55 min. Warm up 5 min; rest 2–3 min on heavy pulls and 60–90 sec on curls.",items:["Lat pulldown or assisted pull-up — 3 × 8–12","Chest-supported row — 3 × 8–12","Seated cable row — 2 × 10–12","Face pull — 2 × 12–15","Dumbbell biceps curl — 3 × 8–12","Hammer curl — 2 × 10–12"]},
