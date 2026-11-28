@@ -42,8 +42,8 @@
     days.forEach((day,i)=>{
       const key=weekKey(w,i),done=!!state.done[key],card=document.createElement("article");card.className="day-card"+(done?" is-done":"");
       const top=document.createElement("div");top.className="day-top";
-      const check=document.createElement("input");check.type="checkbox";check.className="day-check";check.checked=done;check.setAttribute("aria-label","Mark "+day.name+" as completed");
-      check.addEventListener("change",()=>{state.done[key]=check.checked;save();renderWeek();renderStats();});
+      const check=document.createElement("input");check.type="checkbox";check.className="day-check";check.checked=i===6?false:done;check.disabled=i===6;check.setAttribute("aria-label",i===6?"Sunday is a rest day":"Mark "+day.name+" as completed");
+      if(i!==6)check.addEventListener("change",()=>{state.done[key]=check.checked;save();renderWeek();renderStats();});
       const main=document.createElement("div");main.className="day-main";
       const line=document.createElement("div");line.className="day-title-line";
       const title=document.createElement("h3");title.textContent=day.name+" — "+day.title;
