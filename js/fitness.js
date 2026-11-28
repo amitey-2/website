@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const KEY = "an-stamina-tracker-v1";
+  const KEY = "an-stamina-tracker-v2";
   const days = [
     {name:"Monday",title:"Chest + triceps",tag:"LIFT + EASY CARDIO",summary:"Target 50–60 min. Warm up 5 min; lift about 35–40 min; finish with easy bike if time and recovery allow.",items:["Machine or barbell bench press — 3 × 6–10","Incline dumbbell press — 3 × 8–12","Cable chest fly — 2 × 12–15","Rope triceps pushdown — 3 × 10–15","Overhead cable triceps extension — 2 × 10–15","Easy stationary bike — 10 min (optional; conversational pace)"]},
     {name:"Tuesday",title:"Back + biceps",tag:"LIFTING",summary:"Target 45–55 min. Warm up 5 min; rest 2–3 min on heavy pulls and 60–90 sec on curls.",items:["Lat pulldown or assisted pull-up — 3 × 8–12","Chest-supported row — 3 × 8–12","Seated cable row — 2 × 10–12","Face pull — 2 × 12–15","Dumbbell biceps curl — 3 × 8–12","Hammer curl — 2 × 10–12"]},
@@ -20,8 +20,8 @@
     ["Consolidate","Keep the same cardio volume. Focus on consistent lifting, steady breathing and good recovery."],
     ["Review and retest","Compare your continuous jog, energy and resting heart rate with week 1. Keep your strength routine in place."] 
   ];
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {done:{},metrics:{}}; } catch { return {done:{},metrics:{}}; } };
-  let state = read();
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {done:{},metrics:{},logs:{}}; } catch { return {done:{},metrics:{},logs:{}}; } };
+  let state = read();\n  state.logs = state.logs || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
   const $ = id => document.getElementById(id);
   const weekSelect = $("weekSelect");
@@ -57,7 +57,38 @@
     });
     renderStats();
   }
-  weekSelect.addEventListener("change",renderWeek);
+  function renderWorkoutLog(){
+    const w=Number(weekSelect.value||1),root=$("workoutLog");root.replaceChildren();
+    let logged=0;
+    days.slice(0,6).forEach((day,di)=>{
+      const group=document.createElement("details");group.className="log-day";group.open=di===0;
+      const summary=document.createElement("summary");summary.textContent=day.name+" — "+day.title;group.appendChild(summary);
+      day.items.forEach((exercise,ei)=>{
+        if(/optional|easy stationary|easy bike|flat treadmill/i.test(exercise)) return;
+        const key="d"+di+"-e"+ei,history=state.logs[key]||[],latest=history[history.length-1];
+        const row=document.createElement("div");row.className="log-exercise";
+        const name=document.createElement("div");name.className="log-exercise-name";
+        const title=document.createElement("strong");title.textContent=exercise;
+        const previous=document.createElement("small");previous.textContent=latest?"Last: "+latest.weight+" kg × "+latest.reps+" reps · "+latest.sets+" sets":"No previous entry";
+        name.append(title,previous);
+        const form=document.createElement("form");form.className="log-entry";
+        const fields=[["Weight (kg)","number","weight","0.5"],["Reps","number","reps","1"],["Sets","number","sets","1"]];
+        const inputs={};
+        fields.forEach(([label,type,id,step])=>{const wrap=document.createElement("label");wrap.textContent=label;const input=document.createElement("input");input.type=type;input.min="0";input.step=step;input.required=true;input.inputMode="decimal";input.placeholder=id==="weight"?"kg":id;input.value=latest?latest[id]:"";inputs[id]=input;wrap.appendChild(input);form.appendChild(wrap);});
+        const saveBtn=document.createElement("button");saveBtn.type="submit";saveBtn.textContent="SAVE ENTRY";form.appendChild(saveBtn);
+        form.addEventListener("submit",event=>{
+          event.preventDefault();
+          const entry={weight:Number(inputs.weight.value),reps:Number(inputs.reps.value),sets:Number(inputs.sets.value),date:new Date().toISOString(),week:w};
+          if(!Number.isFinite(entry.weight)||entry.weight<=0||entry.reps<1||entry.sets<1)return;
+          const records=state.logs[key]||[];records.push(entry);state.logs[key]=records;save();renderWorkoutLog();
+        });
+        row.append(name,form);group.appendChild(row);if(latest)logged++;
+      });
+      root.appendChild(group);
+    });
+    $("logSummary").textContent=logged?logged+" exercises have saved entries. Latest performances are shown above each exercise.":"No lifts logged yet. Your first entry starts your strength history.";
+  }
+\n  weekSelect.addEventListener("change",()=>{renderWeek();renderWorkoutLog();});
   $("metricsForm").addEventListener("submit",event=>{
     event.preventDefault();
     state.metrics={jog:$("jogMinutes").value,hr:$("restingHr").value,energy:$("energy").value};save();
