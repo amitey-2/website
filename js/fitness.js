@@ -2,23 +2,23 @@
   "use strict";
   const KEY = "an-stamina-tracker-v1";
   const days = [
-    {name:"Monday",title:"Aerobic endurance",tag:"MODERATE",summary:"Build your aerobic base at a steady, conversational pace.",items:["Treadmill jog — 20 min","Incline walk — 10 min","Stationary bike — 10 min","Cooldown walk — 5 min"]},
-    {name:"Tuesday",title:"Muscular endurance",tag:"MODERATE",summary:"Controlled reps, good technique and comfortable resistance.",items:["Goblet squats — 3 × 15","Push-ups — 3 × 12","Lat pulldowns — 3 × 15","Dumbbell shoulder press — 3 × 12","Plank — 3 × 40 sec"]},
-    {name:"Wednesday",title:"Cardio intervals",tag:"CHALLENGING",summary:"Short efforts with easy recovery. Keep the hard efforts controlled.",items:["Warm-up — 5 min","Fast cycling — 1 min","Easy cycling — 2 min","Repeat the cycle 8 times","Cooldown — 5 min"]},
-    {name:"Thursday",title:"Active recovery",tag:"EASY",summary:"Move gently and leave the session feeling better than when you started.",items:["Easy walk — 20–30 min","Mobility — 10 min","Gentle stretching — 10 min"]},
-    {name:"Friday",title:"Long endurance",tag:"MODERATE",summary:"Stay at a pace where you can speak in full sentences.",items:["Treadmill jog — 25–30 min","Cycling — 10 min","Core work — 5–10 min"]},
-    {name:"Saturday",title:"Full-body conditioning",tag:"CHALLENGING",summary:"Complete 3 controlled rounds. Rest 90 seconds between rounds.",items:["Kettlebell swings — 15","Walking lunges — 12 per leg","Seated cable rows — 15","Mountain climbers — 30 sec","Bodyweight squats — 15"]},
-    {name:"Sunday",title:"Complete rest",tag:"RECOVERY",summary:"No structured training. Give your body time to adapt.",items:["Rest and recover","Hydrate and eat well","Aim for 7–9 hours of sleep"]}
+    {name:"Monday",title:"Chest + triceps",tag:"LIFT + EASY CARDIO",summary:"Keep your normal chest and triceps workout. Do your usual working sets and track your main lifts.",items:["Your regular chest exercises and working sets","Your regular triceps exercises and working sets","After lifting: easy treadmill walk or bike — 15–20 min","Keep the cardio conversational; don't turn it into a race."]},
+    {name:"Tuesday",title:"Back + biceps",tag:"LIFT + EASY CARDIO",summary:"Keep your normal back and biceps workout. Prioritise good reps and progressive overload.",items:["Your regular back exercises and working sets","Your regular biceps exercises and working sets","After lifting: easy bike or incline walk — 15–20 min","Finish feeling like you could have done a little more."]},
+    {name:"Wednesday",title:"Shoulders + legs",tag:"LIFTING PRIORITY",summary:"Keep your full shoulders and legs session. No extra cardio today so your legs can recover.",items:["Your regular shoulder exercises and working sets","Your regular leg exercises and working sets","5–10 min easy warm-up before lifting","No hard cardio after this session."]},
+    {name:"Thursday",title:"Chest + triceps",tag:"LIFT + STEADY CARDIO",summary:"Repeat your chest and triceps split. Add a slightly longer easy cardio session after lifting.",items:["Your regular chest exercises and working sets","Your regular triceps exercises and working sets","After lifting: steady treadmill walk or bike — 20–25 min","Conversational pace; reduce duration if recovery is poor."]},
+    {name:"Friday",title:"Back + biceps",tag:"LIFT + INTERVALS",summary:"Keep your back and biceps workout. Finish with controlled low-impact bike intervals.",items:["Your regular back exercises and working sets","Your regular biceps exercises and working sets","Bike: 5 min easy warm-up","6 rounds: 1 min brisk + 2 min easy","5 min easy cooldown; hard efforts should feel controlled."]},
+    {name:"Saturday",title:"Shoulders + legs",tag:"LIFTING PRIORITY",summary:"Complete your normal shoulders and legs session. Skip extra conditioning and protect recovery.",items:["Your regular shoulder exercises and working sets","Your regular leg exercises and working sets","Use your usual working weights with clean technique","Optional gentle cooldown walk — 5 min."]},
+    {name:"Sunday",title:"Complete rest",tag:"RECOVERY",summary:"No structured training. Let your muscles and cardiovascular system adapt.",items:["Rest from gym training","Eat enough and hydrate","Aim for 7–9 hours of sleep","A gentle walk is optional."]}
   ];
   const phases = [
-    ["Build the base","Find a sustainable rhythm, focus on technique and finish sessions feeling capable."],
-    ["Build the base","Repeat the routine and make the easy cardio feel more comfortable."],
-    ["Add a little volume","Where recovery is good, add up to 5 minutes to one or two steady cardio sessions."],
-    ["Add a little volume","Keep your pace controlled while gradually extending your aerobic work."],
-    ["Build capacity","Increase resistance slightly on strength work only if your form stays consistent."],
-    ["Build capacity","Maintain steady cardio and controlled intervals. Avoid chasing exhaustion."],
-    ["Bring it together","Focus on consistency, good recovery and smooth transitions between efforts."],
-    ["Review and retest","Compare your jogging time, energy and recovery with your first week."]
+    ["Keep the base","Keep cardio short and easy: 15–20 minutes on Monday and Tuesday, 20 minutes Thursday. Friday: 4 controlled bike intervals of 1 min brisk / 2 min easy."],
+    ["Keep the base","Repeat the same schedule. Prioritise lifting performance, sleep and feeling recovered between sessions."],
+    ["Build gradually","If recovery is good, add up to 5 minutes to one easy cardio session. Friday: 5 controlled bike intervals."],
+    ["Build gradually","Keep easy cardio conversational. Friday: 5–6 controlled bike intervals; don't increase the hard pace and volume together."],
+    ["Build capacity","Maintain lifting loads and reps. Easy cardio can reach 20–25 minutes where comfortable. Friday: 6 intervals."],
+    ["Build capacity","Repeat week 5. Only progress cardio if your legs, sleep and gym performance are holding up."],
+    ["Consolidate","Keep the same cardio volume. Focus on consistent lifting, steady breathing and good recovery."],
+    ["Review and retest","Compare your continuous jog, energy and resting heart rate with week 1. Keep your strength routine in place."] 
   ];
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {done:{},metrics:{}}; } catch { return {done:{},metrics:{}}; } };
   let state = read();
