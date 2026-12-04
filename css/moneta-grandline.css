@@ -176,3 +176,13 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
  .spending-activity-panel,.reference-lower{margin-left:12px;margin-right:12px}.spending-activity-panel{padding:15px 13px}.panel-heading h2{font-size:19px}.reference-lower{grid-template-columns:1fr}.encouragement-card{min-height:130px}
  .quick-action.primary-action{width:calc(100% - 24px);min-height:58px;font-size:20px}.bottom-nav a{min-height:51px}.bottom-nav a span{font-size:22px}.bottom-nav a small{font-size:9px}
 }
+
+/* Seven-day activity bars */
+.weekly-chart{position:relative;z-index:1;padding:12px 8px 2px}
+.weekly-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;min-height:185px;border-bottom:2px solid rgba(102,68,39,.45);background:repeating-linear-gradient(to bottom,transparent 0 42px,rgba(109,77,47,.12) 43px 44px)}
+.weekly-day{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0;height:180px}
+.weekly-day strong{font-size:10px;color:#78512e;min-height:12px;white-space:nowrap}
+.weekly-bar-track{height:125px;width:min(54px,75%);display:flex;align-items:flex-end;justify-content:center}
+.weekly-bar{width:100%;min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#f0b23f,#c77927);box-shadow:inset 0 1px 0 rgba(255,237,190,.65)}
+.weekly-day span{font:700 12px "Fraunces",serif;color:#5b3b29}
+@media(max-width:700px){.weekly-bars{gap:4px;min-height:155px}.weekly-day{height:150px}.weekly-bar-track{height:105px;width:65%}.weekly-day strong{font-size:9px}.weekly-day span{font-size:11px}}
