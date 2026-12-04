@@ -54,34 +54,34 @@
   <section class="treasure-metrics">
     <article class="parchment-card metric-card spending-card">
       <div class="metric-art" aria-hidden="true">🪙</div>
-      <div><span>THIS MONTH'S SPENDING</span><strong id="expenseValue">AED 0.00</strong></div>
+      <div><span>VOYAGE SUPPLIES · SPENDING</span><strong id="expenseValue">AED 0.00</strong></div>
     </article>
     <article class="parchment-card metric-card savings-card" id="savings-card">
       <div class="metric-art" aria-hidden="true">💎</div>
-      <div><span>YOUR SAVINGS</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track metric-progress"><div class="progress-fill" id="quickSavingsBar"></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></div>
+      <div><span>TREASURE CHEST · SAVINGS</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track metric-progress"><div class="progress-fill" id="quickSavingsBar"></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></div>
     </article>
   </section>
   <section class="quick-actions reference-actions">
     <button class="quick-action primary-action" id="quickAddExpense" type="button">＋ <span>Add Expense</span></button>
   </section>
   <section class="panel chart-panel spending-activity-panel">
-    <div class="panel-heading"><div><p class="eyebrow">YOUR VOYAGE</p><h2>Spending Activity</h2></div><span class="chart-period">Selected month</span></div>
+    <div class="panel-heading"><div><p class="eyebrow">NAVIGATION LOG</p><h2>Voyage Log</h2></div><span class="chart-period">Selected month</span></div>
     <div id="categoryChart" class="category-chart"><p class="empty-message">No expenses to display yet.</p></div>
   </section>
   <section class="reference-lower">
-    <section class="panel recent-panel"><div class="panel-heading"><h2>Recent Activity</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
+    <section class="panel recent-panel"><div class="panel-heading"><h2>Crew's Logbook</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
     <aside class="parchment-card encouragement-card"><div class="encouragement-icon">🧭</div><strong>Keep sailing, captain!</strong><p>The Grand Line awaits.</p><small>Every dirham counts.</small></aside>
   </section>
   <div class="sr-only" aria-hidden="true"><span id="chartIncome"></span><span id="chartExpense"></span><div id="incomeBar"></div><div id="expenseBar"></div></div>
 
-  <details class="more-tools" id="moreTools"><summary><span>▥ &nbsp; More Tools</span><span class="tools-chevron">⌄</span></summary><div class="more-tools-content">
+  <details class="more-tools" id="moreTools"><summary><span>☠ &nbsp; Ship's Stores &amp; Tools</span><span class="tools-chevron">⌄</span></summary><div class="more-tools-content">
     <!-- MANUAL PAYSLIP -->
 <section class="panel payslip-panel" id="payslipPanel">
 
   <div class="panel-heading">
     <div>
-      <p class="eyebrow">KNOW YOUR INCOME</p>
-      <h2>My payslip</h2>
+      <p class="eyebrow">TREASURE RECEIVED</p>
+      <h2>Salary Record</h2>
       <p class="muted">
         Enter the figures from your payslip and confirm them before saving.
       </p>
@@ -191,7 +191,7 @@
 
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">KEEP YOUR RECORDS</p>
+        <p class="eyebrow">UPDATE THE SHIP'S LEDGER</p>
         <h2 id="formHeading">Record a transaction</h2>
       </div>
 
@@ -251,8 +251,8 @@
 
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">YOUR MONEY HISTORY</p>
-        <h2>All transactions</h2>
+        <p class="eyebrow">CREW'S LEDGER</p>
+        <h2>All Transactions</h2>
       </div>
 
       <div class="transaction-actions">
@@ -307,10 +307,10 @@
 
 <nav class="bottom-nav" aria-label="Main navigation">
   <a href="#dashboard" class="active"><span>⌂</span><small>Dashboard</small></a>
-  <a href="#transactionsSection" data-open-tools><span>▤</span><small>Expenses</small></a>
-  <a href="#savings-card"><span>♢</span><small>Savings</small></a>
-  <a href="#payslipPanel" data-open-tools><span>▣</span><small>Salary</small></a>
-  <a href="#moreTools" data-open-tools><span>⚙</span><small>Settings</small></a>
+  <a href="#transactionsSection" data-open-tools><span>🧭</span><small>Supplies</small></a>
+  <a href="#savings-card"><span>💰</span><small>Treasure</small></a>
+  <a href="#payslipPanel" data-open-tools><span>🪙</span><small>Payday</small></a>
+  <a href="#moreTools" data-open-tools><span>⚓</span><small>Ship</small></a>
 </nav>
 
 <footer class="footer">
