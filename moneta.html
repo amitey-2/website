@@ -68,6 +68,51 @@
     <div class="panel-heading"><div><p class="eyebrow">NAVIGATION LOG</p><h2>Voyage Log</h2></div><span class="chart-period">Selected month</span></div>
     <div id="categoryChart" class="category-chart"><p class="empty-message">No expenses to display yet.</p></div>
   </section>
+
+  <!-- WANTED BOARD / MONEY LENT -->
+  <section class="panel wanted-board" id="wantedBoard">
+    <div class="panel-heading wanted-heading">
+      <div>
+        <p class="eyebrow">BOUNTY &amp; DEBTS</p>
+        <h2>☠ Wanted Board</h2>
+        <p class="muted">Keep track of money you've lent and what has come back.</p>
+      </div>
+      <div class="wanted-total" aria-live="polite">
+        <span>Still out at sea</span>
+        <strong id="loanOutstandingTotal">AED 0.00</strong>
+      </div>
+    </div>
+    <div class="wanted-summary">
+      <div><span>Total lent</span><strong id="loanLentTotal">AED 0.00</strong></div>
+      <div><span>Paid back</span><strong id="loanRepaidTotal">AED 0.00</strong></div>
+      <div><span>People</span><strong id="loanPeopleTotal">0</strong></div>
+    </div>
+    <form id="loanForm" class="loan-form">
+      <h3>Pin a new wanted notice</h3>
+      <div class="form-grid">
+        <label>Who borrowed the money?
+          <input id="loanBorrower" type="text" maxlength="80" placeholder="Name" required>
+        </label>
+        <label>Amount lent (AED)
+          <input id="loanAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </label>
+        <label>Date lent
+          <input id="loanDate" type="date" required>
+        </label>
+        <label class="full-width">Note (optional)
+          <input id="loanNote" type="text" maxlength="250" placeholder="What was it for?">
+        </label>
+      </div>
+      <button class="button button-primary" id="saveLoanBtn" type="submit">＋ Add to Wanted Board</button>
+      <p class="form-message" id="loanFormMessage" aria-live="polite"></p>
+    </form>
+    <div class="wanted-list-wrap">
+      <div class="section-subheading"><h3>Outstanding notices</h3></div>
+      <div id="wantedList"><p class="empty-message">No money lent yet. Your wanted board is clear.</p></div>
+    </div>
+    <p class="wanted-footnote">Lending and repayments are tracked separately. They never change your spending or salary totals.</p>
+  </section>
+
   <section class="reference-lower">
     <section class="panel recent-panel"><div class="panel-heading"><h2>Crew's Logbook</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
     <aside class="parchment-card encouragement-card"><div class="encouragement-icon">🧭</div><strong>Keep sailing, captain!</strong><p>The Grand Line awaits.</p><small>Every dirham counts.</small></aside>
