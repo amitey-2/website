@@ -4,17 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#201719">
-  <meta name="description" content="MONETA — Your personal finance workspace.">
+  <meta name="theme-color" content="#092C43">
+  <meta name="description" content="MONETA — Set sail on your financial journey.">
 
-  <title>MONETA | Personal Finance</title>
+  <title>MONETA | Treasure Your Journey</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/moneta.css">
   <link rel="stylesheet" href="css/moneta-redesign.css?v=20261116-2">
+  <link rel="stylesheet" href="css/moneta-grandline.css?v=20261204-1">
 
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" defer></script>
@@ -26,11 +27,11 @@
 <body>
 
 <header class="topbar">
-  <a href="dashboard.html" class="logo">MONETA<span>.</span></a>
+  <a href="dashboard.html" class="logo"><span class="brand-jolly">☠</span> MONETA<span class="logo-period">.</span></a>
 
   <div class="topbar-right">
     <span class="today-label" id="todayLabel"></span>
-    <span class="avatar">M</span>
+    <span class="avatar">⚓</span>
     <button class="text-button" id="logoutBtn" type="button">Log out</button>
   </div>
 </header>
@@ -38,22 +39,24 @@
 <main class="container">
   <button id="addTransactionBtn" type="button" hidden></button>
   <section class="welcome compact-welcome">
-    <div><p class="eyebrow">YOUR MONEY, YOUR CONTROL</p><h1>MONETA<span class="welcome-dot">.</span></h1><p class="muted cloud-status" id="cloudStatus" aria-live="polite">Connecting to your secure account...</p></div>
+    <div><p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p><h1>Set sail, <span class="welcome-dot">Captain.</span></h1><p class="muted cloud-status" id="cloudStatus" aria-live="polite">Connecting to your secure account...</p></div>
     <div class="month-toolbar"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div>
   </section>
-  <section class="hero-panel">
+  <section class="hero-panel grandline-hero">
+    <div class="hero-art" aria-hidden="true"><img src="https://p325k7wa.twic.pics/high/one-piece/one-piece-odyssey/00-page-setup/OPOD_luffy.png?twic=v1%2Fcover%3D500%2Fstep%3D10%2Fquality%3D80%2Foutput%3Dpreview" alt=""></div>
+    <div class="hero-stamp">GRAND LINE<br><strong>LOGBOOK</strong></div>
     <div class="hero-balance"><article class="summary-card balance-card">
       <div class="card-top">
-        <span>Total balance this month</span>
+        <span>YOUR TREASURE · MONTHLY BALANCE</span>
         <span class="card-icon">◈</span>
       </div>
       <h2 id="balanceValue">AED 0.00</h2>
-      <p>Income minus expenses</p>
+      <p>Your treasure after this month’s spending</p>
     </article></div>
     <div class="hero-stats">
       <article class="summary-card">
       <div class="card-top">
-        <span>Income</span>
+        <span>Treasure earned</span>
         <span class="card-icon income-icon">↗</span>
       </div>
       <h2 id="incomeValue">AED 0.00</h2>
@@ -61,18 +64,18 @@
     </article>
       <article class="summary-card">
       <div class="card-top">
-        <span>Expenses</span>
+        <span>Treasure spent</span>
         <span class="card-icon expense-icon">↘</span>
       </div>
       <h2 id="expenseValue">AED 0.00</h2>
       <p>Money spent this month</p>
     </article>
-      <div class="hero-spending"><div class="hero-spending-label"><span>Monthly spending</span><strong id="heroSpendPct">0%</strong></div><div class="progress-track"><div class="progress-fill" id="heroSpendBar"></div></div></div>
+      <div class="hero-spending"><div class="hero-spending-label"><span>Voyage spending</span><strong id="heroSpendPct">0%</strong></div><div class="progress-track"><div class="progress-fill" id="heroSpendBar"></div></div></div>
     </div>
   </section>
-  <section class="quick-goals">
-    <article class="quick-card"><div class="quick-card-icon">◎</div><div class="quick-card-main"><span>Monthly budget</span><strong id="quickBudgetValue">AED 0 / 0</strong><div class="progress-track"><div class="progress-fill" id="quickBudgetBar"></div></div></div><span class="quick-percent" id="quickBudgetPct">0%</span></article>
-    <article class="quick-card"><div class="quick-card-icon">♡</div><div class="quick-card-main"><span>Savings this month</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track"><div class="progress-fill" id="quickSavingsBar"></div></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></article>
+  <section class="quick-goals treasure-strip">
+    <article class="quick-card savings-card"><div class="quick-card-icon">💰</div><div class="quick-card-main"><span>Treasure collected this month</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track"><div class="progress-fill" id="quickSavingsBar"></div></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></article>
+    <div class="voyage-note"><span class="voyage-note-icon">🧭</span><div><strong>THE GRAND LINE AWAITS</strong><small>Small steps. Big adventures.</small></div></div>
   </section>
   <section class="quick-actions">
     <button class="quick-action primary-action" id="quickAddExpense" type="button">＋ <span>Add Expense</span></button>
@@ -183,63 +186,13 @@
 </section>
 
 
-  <!-- MONTHLY BUDGET -->
-  <section class="panel budget-panel">
-
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">PLAN BEFORE YOU SPEND</p>
-        <h2>Monthly budget</h2>
-        <p class="muted">
-          Create a spending plan from your confirmed take-home pay.
-        </p>
-      </div>
-    </div>
-
-    <div class="budget-controls">
-      <label for="budgetMonth">Budget month</label>
-      <input type="month" id="budgetMonth">
-
-      <button class="button button-primary" id="generateBudgetBtn" type="button">
-        Generate budget
-      </button>
-    </div>
-
-    <div class="budget-summary-grid">
-
-      <article class="summary-card">
-        <p>Monthly income</p>
-        <h2 id="budgetIncome">AED 0.00</h2>
-      </article>
-
-      <article class="summary-card">
-        <p>Planned spending</p>
-        <h2 id="budgetPlanned">AED 0.00</h2>
-      </article>
-
-    </div>
-
-    <div class="budget-progress">
-      <div class="progress-track">
-        <div class="progress-fill" id="budgetProgress"></div>
-      </div>
-
-      <p class="muted" id="budgetProgressMessage">
-        Save a payslip and generate your first budget.
-      </p>
-    </div>
-
-    <div id="budgetList" class="budget-list">
-      <p class="empty-message">Your monthly budget will appear here.</p>
-    </div>
-
-    <button class="button button-primary" id="saveBudgetBtn" type="button">
-      Save monthly budget
-    </button>
-
-    <p id="budgetMessage" class="form-message" aria-live="polite"></p>
-
-  </section>
+  <!-- Legacy budget controls retained invisibly for backward compatibility; budgeting is no longer part of the Moneta interface. -->
+  <div hidden aria-hidden="true" id="legacyBudgetHooks">
+    <input type="month" id="budgetMonth">
+    <button id="generateBudgetBtn" type="button"></button>
+    <div id="budgetIncome"></div><div id="budgetPlanned"></div><div id="budgetProgress"></div><div id="budgetProgressMessage"></div><div id="budgetList"></div>
+    <button id="saveBudgetBtn" type="button"></button><p id="budgetMessage"></p>
+  </div>
 
   <!-- CHARTS -->
   <section class="charts-grid">
@@ -247,8 +200,8 @@
     <article class="panel chart-panel">
       <div class="panel-heading">
         <div>
-          <p class="eyebrow">SPENDING HABITS</p>
-          <h2>Expense breakdown</h2>
+          <p class="eyebrow">TREASURE MAP</p>
+          <h2>Where the treasure went</h2>
         </div>
       </div>
 
@@ -260,8 +213,8 @@
     <article class="panel chart-panel">
       <div class="panel-heading">
         <div>
-          <p class="eyebrow">MONTHLY OVERVIEW</p>
-          <h2>Income vs expenses</h2>
+          <p class="eyebrow">VOYAGE REPORT</p>
+          <h2>Earned vs spent</h2>
         </div>
       </div>
 
@@ -299,8 +252,8 @@
 
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">KEEP TRACK</p>
-        <h2 id="formHeading">Add a transaction</h2>
+        <p class="eyebrow">ADD TO THE LOGBOOK</p>
+        <h2 id="formHeading">Record your treasure</h2>
       </div>
 
       <button class="text-button" id="cancelEditBtn" type="button" hidden>
@@ -359,8 +312,8 @@
 
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">YOUR ACTIVITY</p>
-        <h2>Transactions</h2>
+        <p class="eyebrow">RECENT VOYAGE LOG</p>
+        <h2>Treasure log</h2>
       </div>
 
       <div class="transaction-actions">
@@ -414,8 +367,8 @@
 </main>
 
 <footer class="footer">
-  <a href="dashboard.html" class="logo">MONETA<span>.</span></a>
-  <p>MAKE EVERY DIRHAM COUNT.</p>
+  <a href="dashboard.html" class="logo"><span class="brand-jolly">☠</span> MONETA<span class="logo-period">.</span></a>
+  <p>CHASE THE DREAM. TRACK THE TREASURE.</p>
   <p>© <span id="year"></span> MONETA. PERSONAL FINANCE TRACKER.</p>
   <p class="footer-note">
     Your financial records are stored in your personal cloud account.
