@@ -324,9 +324,12 @@
 
 <script>
 document.querySelectorAll(".bottom-nav a[data-open-tools]").forEach(link=>{
-  link.addEventListener("click",()=>{
+  link.addEventListener("click",event=>{
+    event.preventDefault();
     const tools=document.getElementById("moreTools");
     if(tools) tools.open=true;
+    const target=document.querySelector(link.getAttribute("href"));
+    window.setTimeout(()=>target?.scrollIntoView({behavior:"smooth",block:"start"}),80);
   });
 });
 document.querySelectorAll(".bottom-nav a").forEach(link=>{
