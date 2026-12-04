@@ -186,3 +186,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .weekly-bar{width:100%;min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#f0b23f,#c77927);box-shadow:inset 0 1px 0 rgba(255,237,190,.65)}
 .weekly-day span{font:700 12px "Fraunces",serif;color:#5b3b29}
 @media(max-width:700px){.weekly-bars{gap:4px;min-height:155px}.weekly-day{height:150px}.weekly-bar-track{height:105px;width:65%}.weekly-day strong{font-size:9px}.weekly-day span{font-size:11px}}
+
+/* Grand Line / Straw Hat-inspired visual direction */
+.reference-hero{background-image:linear-gradient(180deg,rgba(3,35,71,.03) 25%,rgba(3,35,71,.25)),url("../assets/moneta-sea.svg");background-position:center 44%;background-size:cover}
+.reference-brand{color:#3b241d;text-shadow:0 1px 1px rgba(255,240,200,.75)}
+.reference-brand .brand-wheel{border-color:#493329;background:linear-gradient(145deg,#fff0c9,#d9a85c);color:#4b3028}
+.reference-brand .brand-wheel:before{content:"";position:absolute}
+.reference-brand strong{letter-spacing:.075em;text-shadow:1px 2px 0 rgba(255,226,175,.5)}
+.reference-brand small{font-style:italic;color:#5b3829}
+.ship-compass{font-size:0}
+.ship-compass:after{content:"☠";font-size:36px;display:grid;place-items:center;width:58px;height:58px;border:2px solid rgba(255,224,157,.8);border-radius:50%;background:rgba(5,39,74,.76);color:#ffdf9a;box-shadow:0 5px 16px rgba(0,0,0,.25)}
+.captain-balance{border-color:#a96a35;box-shadow:0 12px 26px rgba(0,16,33,.38),inset 0 0 0 4px rgba(255,250,226,.35)}
+.parchment-card,.panel{border-color:#bd8344}
+.bottom-nav{background:linear-gradient(180deg,rgba(7,43,80,.97),rgba(2,24,49,.99));border-top-color:#e5b65e}
+.bottom-nav a.active{color:#ffd16f}
