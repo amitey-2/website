@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0874c8"/><stop offset=".58" stop-color="#55b5e9"/><stop offset="1" stop-color="#c3e6ed"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1689c0"/><stop offset=".45" stop-color="#07517e"/><stop offset="1" stop-color="#062b50"/></linearGradient>
+ <linearGradient id="sail" x2="1" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#d8c69e"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9c5833"/><stop offset="1" stop-color="#4b2d29"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="760" fill="url(#sky)"/>
+<circle cx="160" cy="110" r="76" fill="#fff5cf" opacity=".7" filter="url(#glow)"/>
+<circle cx="160" cy="110" r="38" fill="#fff5d8" opacity=".95"/>
+<g fill="#fff" opacity=".9">
+ <path d="M20 190q35-55 90-14 35-54 85 0 48-4 58 40H10q-8-13 10-26M540 120q35-48 77-10 42-48 78 4 40 0 49 34H530q-7-14 10-28M1040 90q32-50 75-12 42-49 79 4 40 0 50 34h-220q-7-14 16-26"/>
+</g>
+<path d="M0 420Q160 340 310 420T620 420T940 410T1260 410T1600 390V760H0Z" fill="url(#sea)"/>
+<path d="M0 475q140-60 270 0t270 0 270 0 270 0 270 0 250-10" fill="none" stroke="#8de3f4" stroke-width="8" opacity=".65"/>
+<path d="M0 570q130-65 260 0t260 0 260 0 260 0 260 0 300-15" fill="none" stroke="#b8f2f7" stroke-width="5" opacity=".55"/>
+<g fill="#e7faff" opacity=".85"><path d="M0 630q90-90 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 160 0v130H0Z"/><path d="M1080 500q80-45 160 0t160 0 200 0" fill="none" stroke="#b4edf5" stroke-width="9"/></g>
+<!-- distant island -->
+<path d="M0 390q100-80 190-35 55-95 135-42 60-60 140-8l90 120H0Z" fill="#286c61"/>
+<path d="M0 400q100-65 190-28 55-76 135-35 60-52 140-5l90 70H0Z" fill="#67946b"/>
+<!-- original sailing ship -->
+<g transform="translate(900 70)">
+ <path d="M250 75V430" stroke="#573c32" stroke-width="18" stroke-linecap="round"/>
+ <path d="M450 120V410" stroke="#573c32" stroke-width="13" stroke-linecap="round"/>
+ <path d="M250 95L95 345Q180 380 250 345Z" fill="url(#sail)" stroke="#6b5143" stroke-width="7"/>
+ <path d="M268 105L405 340Q325 370 268 340Z" fill="url(#sail)" stroke="#6b5143" stroke-width="7"/>
+ <path d="M460 135L350 320Q410 342 460 320Z" fill="url(#sail)" stroke="#6b5143" stroke-width="6"/>
+ <path d="M250 65L250 5 330 38Z" fill="#d84c38" stroke="#573c32" stroke-width="5"/>
+ <path d="M450 112L450 52 525 80Z" fill="#d84c38" stroke="#573c32" stroke-width="5"/>
+ <path d="M60 390Q280 455 530 382L475 480Q250 560 105 465Z" fill="url(#wood)" stroke="#402a29" stroke-width="13"/>
+ <path d="M80 408Q290 468 515 400" fill="none" stroke="#e6b05c" stroke-width="13"/>
+ <path d="M150 438h310" stroke="#d28b48" stroke-width="9" stroke-dasharray="35 18"/>
+ <g fill="#f5d28c" stroke="#4d3028" stroke-width="5"><circle cx="170" cy="455" r="13"/><circle cx="260" cy="470" r="13"/><circle cx="350" cy="464" r="13"/><circle cx="440" cy="440" r="13"/></g>
+ <path d="M250 65q-40-22-68-12" fill="none" stroke="#53392e" stroke-width="6"/>
+</g>
+<!-- seagulls -->
+<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M670 180q28-34 56 0 28-34 56 0"/><path d="M760 260q20-25 40 0 20-25 40 0"/></g>
+</svg>
