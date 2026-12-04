@@ -17,6 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let transactions = [];
   let paychecks = [];
+  let loans = [];
+  let loanRepayments = [];
   let editingPayMonth = null;
   let budgetItems = [];
   let dashboardBudgetItems = [];
@@ -302,6 +304,181 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
 
     renderDashboard();
+  }
+
+
+  // =========================================
+  // 4A. WANTED BOARD — LENDING LEDGER
+  // =========================================
+
+  async function loadLoans() {
+    const [loanResult, repaymentResult] = await Promise.all([
+      supabaseClient
+        .from("moneta_loans")
+        .select("id, borrower_name, amount_lent, lent_date, note")
+        .order("lent_date", { ascending: false }),
+      supabaseClient
+        .from("moneta_loan_repayments")
+        .select("id, loan_id, amount, repayment_date, note")
+        .order("repayment_date", { ascending: false })
+    ]);
+
+    if (loanResult.error) throw loanResult.error;
+    if (repaymentResult.error) throw repaymentResult.error;
+
+    loans = (loanResult.data || []).map(item => ({
+      ...item,
+      amount_lent: Number(item.amount_lent)
+    }));
+    loanRepayments = (repaymentResult.data || []).map(item => ({
+      ...item,
+      amount: Number(item.amount)
+    }));
+    renderWantedBoard();
+  }
+
+  function getLoanRepaid(loanId) {
+    return loanRepayments
+      .filter(item => String(item.loan_id) === String(loanId))
+      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  }
+
+  function renderWantedBoard() {
+    const lent = loans.reduce((sum, item) => sum + item.amount_lent, 0);
+    const repaid = loanRepayments.reduce((sum, item) => sum + item.amount, 0);
+    const outstanding = Math.max(0, lent - repaid);
+
+    $("loanLentTotal").textContent = formatCurrency(lent);
+    $("loanRepaidTotal").textContent = formatCurrency(repaid);
+    $("loanOutstandingTotal").textContent = formatCurrency(outstanding);
+    $("loanPeopleTotal").textContent = String(loans.length);
+
+    const list = $("wantedList");
+    if (!loans.length) {
+      list.innerHTML = '<p class="empty-message">No money lent yet. Your wanted board is clear.</p>';
+      return;
+    }
+
+    list.innerHTML = loans.map(loan => {
+      const paid = getLoanRepaid(loan.id);
+      const due = Math.max(0, loan.amount_lent - paid);
+      const history = loanRepayments.filter(item => String(item.loan_id) === String(loan.id));
+      return `
+        <article class="wanted-notice">
+          <div class="wanted-notice-top">
+            <div class="wanted-avatar" aria-hidden="true">☠</div>
+            <div class="wanted-person">
+              <span class="wanted-kicker">WANTED · REPAYMENT</span>
+              <h4>${escapeHTML(loan.borrower_name)}</h4>
+              <small>Lent ${escapeHTML(loan.lent_date)}</small>
+            </div>
+            <div class="wanted-due">
+              <span>${due <= 0 ? "Settled" : "Still owed"}</span>
+              <strong>${formatCurrency(due)}</strong>
+            </div>
+          </div>
+          <div class="wanted-progress"><span style="width:${loan.amount_lent > 0 ? Math.min(paid / loan.amount_lent * 100, 100) : 0}%"></span></div>
+          <div class="wanted-meta"><span>Lent: ${formatCurrency(loan.amount_lent)}</span><span>Repaid: ${formatCurrency(paid)}</span></div>
+          ${loan.note ? `<p class="wanted-note">${escapeHTML(loan.note)}</p>` : ""}
+          <form class="repayment-form" data-loan-id="${escapeHTML(loan.id)}">
+            <label>Record repayment (AED)
+              <input type="number" name="repaymentAmount" min="0.01" max="${due.toFixed(2)}" step="0.01" placeholder="Amount received" ${due <= 0 ? "disabled" : "required"}>
+            </label>
+            <label>Date received
+              <input type="date" name="repaymentDate" value="${localDateString()}" ${due <= 0 ? "disabled" : "required"}>
+            </label>
+            <button class="button button-small button-primary" type="submit" ${due <= 0 ? "disabled" : ""}>＋ Add repayment</button>
+          </form>
+          <details class="repayment-history">
+            <summary>Repayment history (${history.length})</summary>
+            ${history.length ? history.map(item => `<div class="repayment-row"><span>${escapeHTML(item.repayment_date)}</span><strong>${formatCurrency(item.amount)}</strong></div>`).join("") : '<p class="muted">No repayments recorded yet.</p>'}
+          </details>
+          <div class="wanted-actions">
+            <button type="button" class="delete-btn" data-loan-delete="${escapeHTML(loan.id)}">Remove notice</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  async function addLoan(event) {
+    event.preventDefault();
+    const borrower = $("loanBorrower").value.trim();
+    const amount = Number($("loanAmount").value);
+    const date = $("loanDate").value;
+    const note = $("loanNote").value.trim();
+
+    if (!borrower || !date || !Number.isFinite(amount) || amount <= 0) {
+      setMessage($("loanFormMessage"), "Please enter a name, valid amount and date.", "error");
+      return;
+    }
+
+    const button = $("saveLoanBtn");
+    setBusy(button, true, "Saving notice...", "＋ Add to Wanted Board");
+    try {
+      const { error } = await supabaseClient.from("moneta_loans").insert({
+        user_id: currentUser.id,
+        borrower_name: borrower,
+        amount_lent: amount,
+        lent_date: date,
+        note
+      });
+      if (error) throw error;
+      $("loanForm").reset();
+      $("loanDate").value = localDateString();
+      await loadLoans();
+      setMessage($("loanFormMessage"), "Wanted notice added. Your main ledger is unchanged.");
+    } catch (error) {
+      setMessage($("loanFormMessage"), "Could not save notice: " + error.message, "error");
+    } finally {
+      setBusy(button, false, "Saving notice...", "＋ Add to Wanted Board");
+    }
+  }
+
+  async function addLoanRepayment(event) {
+    event.preventDefault();
+    const form = event.target.closest(".repayment-form");
+    if (!form) return;
+    const loanId = form.dataset.loanId;
+    const amount = Number(form.elements.repaymentAmount.value);
+    const date = form.elements.repaymentDate.value;
+    const loan = loans.find(item => String(item.id) === String(loanId));
+    if (!loan) return;
+
+    const due = Math.max(0, loan.amount_lent - getLoanRepaid(loanId));
+    if (!Number.isFinite(amount) || amount <= 0 || amount > due || !date) {
+      alert("Enter a valid repayment no greater than the outstanding amount.");
+      return;
+    }
+
+    const button = form.querySelector("button[type=submit]");
+    setBusy(button, true, "Saving...", "＋ Add repayment");
+    try {
+      const { error } = await supabaseClient.from("moneta_loan_repayments").insert({
+        user_id: currentUser.id,
+        loan_id: loanId,
+        amount,
+        repayment_date: date
+      });
+      if (error) throw error;
+      await loadLoans();
+      setCloudStatus("Repayment recorded on the Wanted Board", "success");
+    } catch (error) {
+      alert("Could not record repayment: " + error.message);
+      setBusy(button, false, "Saving...", "＋ Add repayment");
+    }
+  }
+
+  async function deleteLoan(loanId) {
+    const loan = loans.find(item => String(item.id) === String(loanId));
+    if (!loan || !confirm(`Remove the lending record for ${loan.borrower_name}? Its repayment history will also be deleted.`)) return;
+    const { error } = await supabaseClient.from("moneta_loans").delete().eq("id", loanId);
+    if (error) {
+      alert("Could not remove notice: " + error.message);
+      return;
+    }
+    await loadLoans();
+    setCloudStatus("Wanted notice removed", "success");
   }
 
   // =========================================
@@ -1685,6 +1862,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
+  $("loanForm").addEventListener("submit", addLoan);
+  $("loanDate").value = localDateString();
+  $("wantedList").addEventListener("submit", addLoanRepayment);
+  $("wantedList").addEventListener("click", event => {
+    const button = event.target.closest("[data-loan-delete]");
+    if (button) deleteLoan(button.dataset.loanDelete);
+  });
+
   setupTransactionDialog();
 
   $("quickAddExpense").addEventListener("click", () => {
@@ -1851,6 +2037,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     await Promise.all([
       loadTransactions(),
+      loadLoans(),
       loadSavingsGoal(),
       loadPaychecks()
     ]);
