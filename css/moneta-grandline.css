@@ -200,3 +200,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .parchment-card,.panel{border-color:#bd8344}
 .bottom-nav{background:linear-gradient(180deg,rgba(7,43,80,.97),rgba(2,24,49,.99));border-top-color:#e5b65e}
 .bottom-nav a.active{color:#ffd16f}
+
+/* Subtle Straw Hat crew details — decorative only, existing features/data unchanged */
+.reference-brand .brand-wheel{position:relative}
+.reference-brand .brand-wheel:after{content:"☠";position:absolute;font:700 12px "DM Sans",sans-serif;color:#6a3828;opacity:.72;transform:translateY(1px)}
+.reference-brand .brand-wheel{font-size:0}
+.balance-heading{letter-spacing:.015em}
+.metric-card{transition:transform .18s ease,box-shadow .18s ease}
+.metric-card:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(0,14,31,.32),inset 0 0 0 4px rgba(255,250,228,.25)}
+.spending-card .metric-art{filter:drop-shadow(0 2px 3px rgba(160,103,34,.28))}
+.savings-card .metric-art{filter:drop-shadow(0 2px 4px rgba(38,105,148,.3))}
+.panel-heading .eyebrow{letter-spacing:.16em}
+.bottom-nav a{transition:color .16s ease,background .16s ease}
+.bottom-nav a:active{transform:translateY(1px)}
+.encouragement-icon{filter:drop-shadow(0 3px 3px rgba(77,53,28,.22))}
