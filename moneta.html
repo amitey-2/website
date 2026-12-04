@@ -307,7 +307,7 @@
 
 <nav class="bottom-nav" aria-label="Main navigation">
   <a href="#dashboard" class="active"><span>⌂</span><small>Dashboard</small></a>
-  <a href="#transactionsSection"><span>▤</span><small>Expenses</small></a>
+  <a href="#transactionsSection" data-open-tools><span>▤</span><small>Expenses</small></a>
   <a href="#savings-card"><span>♢</span><small>Savings</small></a>
   <a href="#payslipPanel" data-open-tools><span>▣</span><small>Salary</small></a>
   <a href="#moreTools" data-open-tools><span>⚙</span><small>Settings</small></a>
@@ -321,6 +321,21 @@
     Your financial records are stored in your personal cloud account.
   </p>
 </footer>
+
+<script>
+document.querySelectorAll(".bottom-nav a[data-open-tools]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const tools=document.getElementById("moreTools");
+    if(tools) tools.open=true;
+  });
+});
+document.querySelectorAll(".bottom-nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.querySelectorAll(".bottom-nav a").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+</script>
 
 </body>
 </html>
