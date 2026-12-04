@@ -72,58 +72,7 @@
     <section class="panel recent-panel"><div class="panel-heading"><h2>Recent Activity</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
     <aside class="parchment-card encouragement-card"><div class="encouragement-icon">🧭</div><strong>Keep going, captain!</strong><p>Your treasure awaits.</p><small>Every dirham counts.</small></aside>
   </section>
-  <!-- CHARTS -->
-  <section class="charts-grid">
-
-    <article class="panel chart-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">SPENDING BREAKDOWN</p>
-          <h2>Where your money went</h2>
-        </div>
-      </div>
-
-      <div id="categoryChart" class="category-chart">
-        <p class="empty-message">No expenses to display yet.</p>
-      </div>
-    </article>
-
-    <article class="panel chart-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">MONTHLY OVERVIEW</p>
-          <h2>Income vs expenses</h2>
-        </div>
-      </div>
-
-      <div class="comparison-chart">
-
-        <div class="comparison-item">
-          <div class="comparison-label">
-            <span>Income</span>
-            <strong id="chartIncome">AED 0</strong>
-          </div>
-          <div class="comparison-track">
-            <div class="comparison-fill income-fill" id="incomeBar"></div>
-          </div>
-        </div>
-
-        <div class="comparison-item">
-          <div class="comparison-label">
-            <span>Expenses</span>
-            <strong id="chartExpense">AED 0</strong>
-          </div>
-          <div class="comparison-track">
-            <div class="comparison-fill expense-fill" id="expenseBar"></div>
-          </div>
-        </div>
-
-      </div>
-
-      <p class="chart-note">Based on your selected month.</p>
-    </article>
-
-  </section>
+  <div class="sr-only" aria-hidden="true"><span id="chartIncome"></span><span id="chartExpense"></span><div id="incomeBar"></div><div id="expenseBar"></div></div>
 
   <details class="more-tools" id="moreTools"><summary><span>▥ &nbsp; More Tools</span><span class="tools-chevron">⌄</span></summary><div class="more-tools-content">
     <!-- MANUAL PAYSLIP -->
