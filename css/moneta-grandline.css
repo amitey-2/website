@@ -214,3 +214,51 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .bottom-nav a{transition:color .16s ease,background .16s ease}
 .bottom-nav a:active{transform:translateY(1px)}
 .encouragement-icon{filter:drop-shadow(0 3px 3px rgba(77,53,28,.22))}
+
+
+/* WANTED BOARD — separate lending ledger */
+.wanted-board{margin:18px 0;padding:21px 22px}
+.wanted-heading{align-items:flex-start;gap:15px}
+.wanted-heading .muted{margin:5px 0 0;font-size:12px}
+.wanted-total{flex:0 0 auto;text-align:right;padding:10px 13px;border:1px solid rgba(123,76,39,.28);border-radius:12px;background:rgba(255,248,226,.55)}
+.wanted-total span,.wanted-summary span{display:block;color:#806044;font:600 11px "Fraunces",serif}
+.wanted-total strong{display:block;margin-top:3px;color:#7d3c28;font:800 19px "Fraunces",serif}
+.wanted-summary{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0;padding:12px;border:1px dashed rgba(123,76,39,.3);border-radius:12px;background:rgba(255,248,226,.4)}
+.wanted-summary strong{display:block;margin-top:3px;color:#452d20;font:800 17px "Fraunces",serif}
+.loan-form{position:relative;z-index:1;padding:16px;border-radius:13px;background:rgba(255,248,226,.55);border:1px solid rgba(123,76,39,.24)}
+.loan-form h3,.wanted-list-wrap h3{margin:0 0 12px;color:#482d20;font:700 17px "Fraunces",serif}
+.loan-form .form-grid{margin-bottom:12px}
+.wanted-list-wrap{position:relative;z-index:1;margin-top:18px}
+.wanted-notice{margin:12px 0;padding:15px;border:1px solid rgba(123,76,39,.3);border-left:5px solid #b77937;border-radius:12px;background:rgba(255,248,226,.58)}
+.wanted-notice-top{display:flex;align-items:center;gap:11px}
+.wanted-avatar{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#173e5b;color:#f6d18a;border:2px solid #bd8747;font-size:20px}
+.wanted-person{min-width:0;flex:1}
+.wanted-kicker{color:#98602e;font:700 9px "DM Sans",sans-serif;letter-spacing:.15em}
+.wanted-person h4{margin:2px 0;color:#452d20;font:700 18px "Fraunces",serif}
+.wanted-person small{color:#80664e;font-size:11px}
+.wanted-due{text-align:right}
+.wanted-due span{display:block;color:#806044;font-size:10px}
+.wanted-due strong{color:#7d3c28;font:800 17px "Fraunces",serif}
+.wanted-progress{height:7px;margin:13px 0 7px;border-radius:8px;background:rgba(107,78,49,.18);overflow:hidden}
+.wanted-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#d18a35,#efbd62)}
+.wanted-meta{display:flex;justify-content:space-between;gap:8px;color:#806044;font-size:11px}
+.wanted-note{margin:8px 0;color:#765b43;font-size:12px}
+.repayment-form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin-top:13px}
+.repayment-form label{display:block;color:#806044;font-size:11px}
+.repayment-form input{display:block;width:100%;margin-top:4px;min-width:0}
+.repayment-form .button{white-space:nowrap;min-height:40px}
+.repayment-history{margin-top:10px;color:#6e4d34;font-size:12px}
+.repayment-history summary{cursor:pointer;font-weight:700}
+.repayment-row{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid rgba(123,76,39,.16)}
+.repayment-row strong{color:#452d20}
+.wanted-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.wanted-footnote{position:relative;z-index:1;margin:14px 0 0;color:#80664e;font-size:11px;text-align:center}
+@media(max-width:700px){
+ .wanted-board{margin:14px 12px;padding:15px 13px}
+ .wanted-heading{flex-direction:column}
+ .wanted-total{width:100%;text-align:left}
+ .wanted-summary{gap:5px;padding:10px 7px}
+ .wanted-summary strong{font-size:14px}
+ .repayment-form{grid-template-columns:1fr 1fr}
+ .repayment-form .button{grid-column:1/-1;width:100%}
+}
