@@ -426,41 +426,48 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderCategoryChart() {
-    const totals = {};
+    const selectedMonth = getSelectedMonth();
+    const [year, month] = selectedMonth.split("-").map(Number);
+    const now = new Date();
+    const isCurrentMonth = selectedMonth === currentMonthString();
+    const endDate = isCurrentMonth
+      ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+      : new Date(year, month, 0);
+    const startDate = new Date(endDate);
+    startDate.setDate(endDate.getDate() - 6);
+
+    const days = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(startDate);
+      date.setDate(startDate.getDate() + index);
+      const key = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
+      return { key, label: date.toLocaleDateString("en-US", { weekday: "short" }), amount: 0 };
+    });
 
     getMonthTransactions()
       .filter(item => item.type === "expense")
       .forEach(item => {
-        totals[item.category] =
-          (totals[item.category] || 0) + Number(item.amount);
+        const day = days.find(entry => entry.key === item.date);
+        if (day) day.amount += Number(item.amount);
       });
 
-    const categories = Object.entries(totals)
-      .sort((a, b) => b[1] - a[1]);
-
-    if (!categories.length) {
-      elements.categoryChart.innerHTML =
-        '<p class="empty-message">No expenses to display yet.</p>';
-      return;
-    }
-
-    const max = Math.max(...categories.map(item => item[1]));
-
-    elements.categoryChart.innerHTML =
-      categories.map(([category, amount]) => `
-        <div class="category-row">
-          <div class="category-row-top">
-            <span>${escapeHTML(category)}</span>
-            <strong>${formatCurrency(amount)}</strong>
-          </div>
-          <div class="category-track">
-            <div
-              class="category-fill"
-              style="width:${amount / max * 100}%"
-            ></div>
-          </div>
+    const max = Math.max(...days.map(day => day.amount), 1);
+    elements.categoryChart.innerHTML = `
+      <div class="weekly-chart">
+        <div class="weekly-bars">
+          ${days.map(day => `
+            <div class="weekly-day" title="${day.key}: ${formatCurrency(day.amount)}">
+              <strong>${day.amount ? formatCurrency(day.amount) : ""}</strong>
+              <div class="weekly-bar-track"><div class="weekly-bar" style="height:${day.amount / max * 100}%"></div></div>
+              <span>${day.label}</span>
+            </div>
+          `).join("")}
         </div>
-      `).join("");
+      </div>
+    `;
   }
 
   // =========================================
