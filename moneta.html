@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="css/moneta.css">
   <link rel="stylesheet" href="css/moneta-redesign.css?v=20261116-2">
-  <link rel="stylesheet" href="css/moneta-grandline.css?v=20261204-3">
+  <link rel="stylesheet" href="css/moneta-grandline.css?v=20261204-4">
 
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" defer></script>
@@ -38,50 +38,40 @@
 
 <main class="container">
   <button id="addTransactionBtn" type="button" hidden></button>
-  <section class="welcome compact-welcome">
-    <div><p class="eyebrow">A LITTLE CLOSER TO YOUR GOALS</p><h1>Your money, <span class="welcome-dot">your journey.</span></h1><p class="muted cloud-status" id="cloudStatus" aria-live="polite">Connecting to your secure account...</p></div>
-    <div class="month-toolbar"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div>
-  </section>
-  <section class="hero-panel grandline-hero">
-    <div class="map-compass" aria-hidden="true">✧</div>
-    <div class="hero-stamp">YOUR<br><strong>JOURNEY MAP</strong></div>
-    <div class="hero-balance"><article class="summary-card balance-card">
-      <div class="card-top">
-        <span>YOUR MONTHLY BALANCE</span>
-        <span class="card-icon">◈</span>
-      </div>
-      <h2 id="balanceValue">AED 0.00</h2>
-      <p>What remains after this month’s spending</p>
-    </article></div>
-    <div class="hero-stats">
-      <article class="summary-card">
-      <div class="card-top">
-        <span>Money in</span>
-        <span class="card-icon income-icon">↗</span>
-      </div>
-      <h2 id="incomeValue">AED 0.00</h2>
-      <p>Your income this month</p>
-    </article>
-      <article class="summary-card">
-      <div class="card-top">
-        <span>Money out</span>
-        <span class="card-icon expense-icon">↘</span>
-      </div>
-      <h2 id="expenseValue">AED 0.00</h2>
-      <p>Money spent this month</p>
-    </article>
-      <div class="hero-spending"><div class="hero-spending-label"><span>Monthly spending</span><strong id="heroSpendPct">0%</strong></div><div class="progress-track"><div class="progress-fill" id="heroSpendBar"></div></div></div>
+  <section class="reference-hero" id="dashboard">
+    <div class="reference-brand"><span class="brand-wheel">✥</span><div><strong>MONETA</strong><small>Your Financial Journey</small></div></div>
+    <div class="month-toolbar reference-month"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div>
+    <div class="captain-balance">
+      <div class="balance-heading">♛ &nbsp; Captain's Balance</div>
+      <h1 id="balanceValue">AED 0.00</h1>
+      <p>What remains after this month's spending</p>
+      <div class="income-chip">↗ Money in <strong id="incomeValue">AED 0.00</strong></div>
     </div>
+    <div class="ship-compass" aria-hidden="true">⚓</div>
+    <div class="sr-only" aria-hidden="true"><span id="heroSpendPct">0%</span><span id="heroSpendBar"></span></div>
+    <p class="cloud-status reference-cloud" id="cloudStatus" aria-live="polite">Connecting to your secure account...</p>
   </section>
-  <section class="quick-goals treasure-strip">
-    <article class="quick-card savings-card"><div class="quick-card-icon">💰</div><div class="quick-card-main"><span>Saved this month</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track"><div class="progress-fill" id="quickSavingsBar"></div></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></article>
-    
+  <section class="treasure-metrics">
+    <article class="parchment-card metric-card spending-card">
+      <div class="metric-art" aria-hidden="true">🪙</div>
+      <div><span>THIS MONTH'S SPENDING</span><strong id="expenseValue">AED 0.00</strong></div>
+    </article>
+    <article class="parchment-card metric-card savings-card" id="savings-card">
+      <div class="metric-art" aria-hidden="true">💎</div>
+      <div><span>YOUR SAVINGS</span><strong id="quickSavingsValue">AED 0.00</strong><div class="progress-track metric-progress"><div class="progress-fill" id="quickSavingsBar"></div></div><span class="quick-percent" id="quickSavingsPct">0%</span></div>
+    </article>
   </section>
-  <section class="quick-actions">
+  <section class="quick-actions reference-actions">
     <button class="quick-action primary-action" id="quickAddExpense" type="button">＋ <span>Add Expense</span></button>
-    
   </section>
-  <section class="panel recent-panel"><div class="panel-heading"><h2>Recent Activity</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
+  <section class="panel chart-panel spending-activity-panel">
+    <div class="panel-heading"><div><p class="eyebrow">YOUR VOYAGE</p><h2>Spending Activity</h2></div><span class="chart-period">Selected month</span></div>
+    <div id="categoryChart" class="category-chart"><p class="empty-message">No expenses to display yet.</p></div>
+  </section>
+  <section class="reference-lower">
+    <section class="panel recent-panel"><div class="panel-heading"><h2>Recent Activity</h2><a href="#transactionsSection" class="see-all" id="seeAllActivity">See all →</a></div><div id="recentActivityList"><p class="empty-message">No transactions yet. Start tracking your finances.</p></div></section>
+    <aside class="parchment-card encouragement-card"><div class="encouragement-icon">🧭</div><strong>Keep going, captain!</strong><p>Your treasure awaits.</p><small>Every dirham counts.</small></aside>
+  </section>
   <!-- CHARTS -->
   <section class="charts-grid">
 
@@ -137,7 +127,7 @@
 
   <details class="more-tools" id="moreTools"><summary><span>▥ &nbsp; More Tools</span><span class="tools-chevron">⌄</span></summary><div class="more-tools-content">
     <!-- MANUAL PAYSLIP -->
-<section class="panel payslip-panel">
+<section class="panel payslip-panel" id="payslipPanel">
 
   <div class="panel-heading">
     <div>
@@ -365,6 +355,14 @@
 
   </div></details>
 </main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="#dashboard" class="active"><span>⌂</span><small>Dashboard</small></a>
+  <a href="#transactionsSection"><span>▤</span><small>Expenses</small></a>
+  <a href="#savings-card"><span>♢</span><small>Savings</small></a>
+  <a href="#payslipPanel" data-open-tools><span>▣</span><small>Salary</small></a>
+  <a href="#moreTools" data-open-tools><span>⚙</span><small>Settings</small></a>
+</nav>
 
 <footer class="footer">
   <a href="dashboard.html" class="logo"><span class="brand-jolly">☠</span> MONETA<span class="logo-period">.</span></a>
